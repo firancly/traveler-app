@@ -84,7 +84,7 @@ export default function SignInForm({
 	return (
 		<div className="flex h-screen items-center justify-center bg-gray-100 text-center">
 			<div className="mx-64 flex w-full rounded-lg bg-white shadow-md">
-				<div className="relative inset-0 inset-0 h-[650px] w-1/2 rounded-l-lg bg-[url('/about-hero.jpg')] bg-center bg-cover">
+				<div className="relative inset-0 inset-0 h-[650px] w-1/2 rounded-l-lg bg-[url('/about-hero.webp')] bg-center bg-cover">
 					<div className="absolute inset-0 rounded-l-lg bg-black/40" />
 					<div className="absolute z-500 m-12">
 						<img src="/navbar-logo.png" alt="logo" />
@@ -180,13 +180,15 @@ export default function SignInForm({
 					<button
 						type="button"
 						disabled={isGooglePending}
-						onClick={async ()=>toast.error("This feature is not available yet.")}
+						onClick={async () =>
+							toast.error("This feature is not available yet.")
+						}
 						className="flex w-full cursor-pointer items-center justify-center gap-4 rounded-md border-1 border-black py-2 font-medium font-poppins font-volkhov text-2xl text-black transition-all duration-300 hover:scale-98"
 					>
-								<span>
-									<img src="/google.png" />
-								</span>
-								<span>Continue with Google</span>
+						<span>
+							<img src="/google.png" alt="" />
+						</span>
+						<span>Continue with Google</span>
 					</button>
 					<div className="flex h-2 w-full items-center justify-center gap-1 py-4 font-light text-black text-sm">
 						Don't have an account?

@@ -62,7 +62,7 @@ export default function Footer() {
 	return (
 		<footer
 			ref={footerRef}
-			className="relative my-4 flex w-full flex-col items-center justify-center gap-12 bg-[url('/mountains.jpg')] bg-white text-center md:h-[35vh] md:flex-row md:items-center md:justify-around"
+			className="relative my-4 flex w-full flex-col items-center justify-center gap-12 bg-white text-center md:h-[35vh] md:flex-row md:items-center md:justify-around"
 		>
 			<div className="footer-column z-20 flex h-35 flex-col items-start gap-2 text-start">
 				<Link to="/">
@@ -114,7 +114,10 @@ export default function Footer() {
 						placeholder="Your email address"
 						className="text-[#181433] outline-none outline-none"
 					/>
-					<button className="rounded-r-lg bg-[#DF6951] px-4 py-3 font-bold text-white outline-none">
+					<button
+						type="button"
+						className="rounded-r-lg bg-[#DF6951] px-4 py-3 font-bold text-white outline-none"
+					>
 						Subscribe
 					</button>
 				</div>
