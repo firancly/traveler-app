@@ -47,7 +47,7 @@ export default function About_Hero() {
 			className="relative flex h-[60vh] flex-col items-center justify-center gap-2 overflow-hidden text-center"
 		>
 			<div
-				className="about-hero-bg absolute inset-0 bg-[url('./about-hero.jpg')] bg-center bg-cover"
+				className="about-hero-bg absolute inset-0 bg-[url('/about-hero.webp')] bg-center bg-cover"
 				aria-hidden="true"
 			/>
 			<div className="about-hero-label relative z-10 font-bold font-poppins text-[#FFEFEC]">

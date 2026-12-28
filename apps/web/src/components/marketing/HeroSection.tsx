@@ -131,7 +131,7 @@ export default function HeroSeciton() {
 
 	return (
 		<section ref={heroRef} className="h-[200vh] md:h-screen md:overflow-hidden">
-			<div className="hero-bg relative flex h-full items-center justify-start bg-[url('./hero-image.jpg')] bg-center bg-cover text-center md:h-[93vh]">
+			<div className="hero-bg relative flex h-full items-center justify-start bg-[url('/hero-image.webp')] bg-center bg-cover text-center md:h-[93vh]">
 				<div className="absolute inset-0 bg-black/45" />
 				<div className="flex w-full flex-col items-center justify-center gap-6 lg:ml-120 lg:items-start lg:justify-start">
 					<div className="hero-vector z-50 translate-y-4">
@@ -158,7 +158,10 @@ export default function HeroSeciton() {
 								<ChevronDown />
 							</>
 						</div>
-						<button className="rounded-sm bg-[#DF6951] px-8 py-3 font-semibold text-xs">
+						<button
+							type="button"
+							className="rounded-sm bg-[#DF6951] px-8 py-3 font-semibold text-xs"
+						>
 							Submit
 						</button>
 					</div>
