@@ -1,9 +1,11 @@
+import Constants, { ExecutionEnvironment } from "expo-constants";
 import { useThemeColor } from "heroui-native";
 import { useEffect, useRef, useState } from "react";
-import { Text, View } from "react-native";
+import { Platform } from "react-native";
 import MapView, { Polyline } from "react-native-maps";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { RoutePin } from "@/lib/itinerary-days";
+import RouteMapFallback from "./RouteMapFallback";
 
 const TOP_CHROME = 72; // the back btn
 const SIDE_PADDING = 48;
@@ -22,7 +24,22 @@ const KL_REGION = {
 	longitudeDelta: 0.08,
 };
 
-export default function RouteMap({ pins, bottomInset, isInteractive }: Props) {
+// Google Maps crashes a standalone Android app that has no API key.
+// Expo Go brings its own key, and iOS uses Apple Maps.
+const canShowMap =
+	Platform.OS !== "android" ||
+	Constants.executionEnvironment === ExecutionEnvironment.StoreClient ||
+	!!Constants.expoConfig?.android?.config?.googleMaps?.apiKey;
+
+export default function RouteMap(props: Props) {
+	return canShowMap ? (
+		<NativeRouteMap {...props} />
+	) : (
+		<RouteMapFallback {...props} />
+	);
+}
+
+function NativeRouteMap({ pins, bottomInset, isInteractive }: Props) {
 	const [isReady, setIsReady] = useState(false);
 	const insets = useSafeAreaInsets();
 	const mapRef = useRef<MapView>(null);
